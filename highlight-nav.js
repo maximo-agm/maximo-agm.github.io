@@ -17,25 +17,28 @@
     ]},
     {label:'CHANGELOG',wide:true,groups:[
       {label:'Chrome',tc:'t-chrome',items:[
-        {label:'v2.1.0 — The Release',href:'changelogs/chrome-changelogs/210Chrome-A7K29Xm4'},
-        {label:'v2.4.1 — The Stroke of a Word',href:'changelogs/chrome-changelogs/241Chrome-Wqc6WhuR'}
+        {label:'v2.1.0 — Inkfall',href:'changelogs/chrome-changelogs/210Chrome-A7K29Xm4'},
+        {label:'v2.4.1 — The Siege of Sealed Tomes',href:'changelogs/chrome-changelogs/241Chrome-Wqc6WhuR'},
+        {label:'v2.5.0 — The Undertow',href:'changelogs/chrome-changelogs/250Chrome-NuvHsrUP'}
       ]},
       {label:'Edge',tc:'t-edge',items:[
-        {label:'v2.3.1 — The Weight of a Presence',href:'changelogs/edge-changelogs/231Edge-EsufWHwz'},
-        {label:'v2.3.2 — The Weave of a Style',href:'changelogs/edge-changelogs/232Edge-pc73FLTV'},
-        {label:'v2.3.3 — The Pitch of a Sound',href:'changelogs/edge-changelogs/233Edge-Dq2Vn8Lw'},
-        {label:'v2.3.4 — The Pulse of a Change',href:'changelogs/edge-changelogs/234Edge-yAa5h3j5'},
-        {label:'v2.4.0 — The Colour of a Moment',href:'changelogs/edge-changelogs/240Edge-Vb4bFpIu'},
-        {label:'v2.4.1 — The Stroke of a Word',href:'changelogs/edge-changelogs/241Edge-kimVrxWV'}
+        {label:'v2.3.1 — The Starbound Exodus',href:'changelogs/edge-changelogs/231Edge-EsufWHwz'},
+        {label:'v2.3.2 — The Alchemist’s Spectrum',href:'changelogs/edge-changelogs/232Edge-pc73FLTV'},
+        {label:'v2.3.3 — The Ember Rite',href:'changelogs/edge-changelogs/233Edge-Dq2Vn8Lw'},
+        {label:'v2.3.4 — The Imp Errand',href:'changelogs/edge-changelogs/234Edge-yAa5h3j5'},
+        {label:'v2.4.0 — The Stopped Hour',href:'changelogs/edge-changelogs/240Edge-Vb4bFpIu'},
+        {label:'v2.4.1 — The Siege of Sealed Tomes',href:'changelogs/edge-changelogs/241Edge-kimVrxWV'},
+        {label:'v2.5.0 — The Undertow',href:'changelogs/edge-changelogs/250Edge-3gS4wA5F'}
       ]},
       {label:'Firefox',tc:'t-firefox',items:[
-        {label:'v2.3.0 — The Shape of the Unwritten',href:'changelogs/firefox-changelogs/230Firefox-F4h6T2z9'},
-        {label:'v2.3.1 — The Weight of a Presence',href:'changelogs/firefox-changelogs/231Firefox-M1x8R5v3'},
-        {label:'v2.3.2 — The Weave of a Style',href:'changelogs/firefox-changelogs/232Firefox-hOVRhSBP'},
-        {label:'v2.3.3 — The Pitch of a Sound',href:'changelogs/firefox-changelogs/233Firefox-Xs5Tc3Hb'},
-        {label:'v2.3.4 — The Pulse of a Change',href:'changelogs/firefox-changelogs/234Firefox-yedkCB5l'},
-        {label:'v2.4.0 — The Colour of a Moment',href:'changelogs/firefox-changelogs/240Firefox-L8AC5DJ8'},
-        {label:'v2.4.1 — The Stroke of a Word',href:'changelogs/firefox-changelogs/241Firefox-A4UnIWts'}
+        {label:'v2.3.0 — The Hollow Covenant',href:'changelogs/firefox-changelogs/230Firefox-F4h6T2z9'},
+        {label:'v2.3.1 — The Starbound Exodus',href:'changelogs/firefox-changelogs/231Firefox-M1x8R5v3'},
+        {label:'v2.3.2 — The Alchemist’s Spectrum',href:'changelogs/firefox-changelogs/232Firefox-hOVRhSBP'},
+        {label:'v2.3.3 — The Ember Rite',href:'changelogs/firefox-changelogs/233Firefox-Xs5Tc3Hb'},
+        {label:'v2.3.4 — The Imp Errand',href:'changelogs/firefox-changelogs/234Firefox-yedkCB5l'},
+        {label:'v2.4.0 — The Stopped Hour',href:'changelogs/firefox-changelogs/240Firefox-L8AC5DJ8'},
+        {label:'v2.4.1 — The Siege of Sealed Tomes',href:'changelogs/firefox-changelogs/241Firefox-A4UnIWts'},
+        {label:'v2.5.0 — The Undertow',href:'changelogs/firefox-changelogs/250Firefox-vh2EqsNC'}
       ]}
     ]},
     {key:'ideas',label:'IDEAS & FEEDBACK',href:'ideas-and-feedback'}
