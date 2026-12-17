@@ -5,20 +5,204 @@ var HLX_FEATURED_DESC = {
   'Dark Academia': 'Oxblood and old brass on worn leather-brown. Moody and literary.',
   'Winter Frost': 'Pale blue and lavender on frosted white. Crisp and quiet.'
 };
-(function () {
-  var HLX_ORIGINAL_VARS = null;
-  var hlxAutoTimer = null, hlxAutoIndex = -1;
 
-  function hlxCopyIcon() {
-    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>';
+/* ---------- Presets added December 2026 ----------
+   [name, mode, background, panel, border, text, accent, second colour, note] */
+var HLX_NEW_GROUPS = [
+  { category: 'Highlighter pens', items: [
+    ['Canary Chisel', 'dark', '#14130C', '#1F1D12', '#6B6430', '#FBF8E6', '#FFE94A', '#FFF6A8', 'The classic yellow pen on near-black.'],
+    ['Flamingo Chisel', 'dark', '#160C12', '#231320', '#7D3666', '#FFEFF7', '#FF77C3', '#FFB3DD', 'Fluorescent pink, soft at the edges.'],
+    ['Key Lime Chisel', 'dark', '#0D1409', '#16210F', '#4C7030', '#F2FBE8', '#B4F23C', '#DDF9A0', 'The green pen that never fades.'],
+    ['Tangerine Chisel', 'dark', '#170E07', '#24170C', '#7E5023', '#FFF3E8', '#FF9F36', '#FFC98A', 'Orange marker for the urgent ones.'],
+    ['Ice Blue Chisel', 'dark', '#081318', '#0F1F27', '#26657B', '#EAF8FD', '#3FD8FF', '#9EEBFF', 'Cool blue, easy for long reading.'],
+    ['Grape Chisel', 'dark', '#100C1A', '#1A1430', '#54438C', '#F2EEFF', '#B7A0FF', '#D6C7FF', 'Violet pen on deep plum.']
+  ] },
+  { category: 'Places', items: [
+    ['Lisbon Tile', 'light', '#EEF3F9', '#FFFFFF', '#A9BCDA', '#14233D', '#1F57A8', '#8F5408', 'Blue glaze on white, a little ochre.'],
+    ['Kyoto Moss', 'dark', '#101510', '#1A221A', '#4A6249', '#EAF1E6', '#9CCB7A', '#E8B4B8', 'Temple garden green with a plum-blossom pink.'],
+    ['Marrakech Dusk', 'dark', '#1A0F0C', '#2A1813', '#86503A', '#FBEDE4', '#F49067', '#7FD1C7', 'Terracotta walls and a teal door.'],
+    ['Reykjavik', 'light', '#E9EEF1', '#FBFCFD', '#AEBDC6', '#16262E', '#0A667D', '#5B4B8A', 'Pale sky, glacier blue.'],
+    ['Oaxaca', 'dark', '#160B17', '#251226', '#7B3872', '#FDEEF6', '#FF6FAB', '#FFC247', 'Bougainvillea pink and marigold.'],
+    ['Baltic Amber', 'dark', '#12100B', '#1E1A11', '#705A24', '#F7EFDD', '#EBA92F', '#74BDB6', 'Resin gold against sea green.']
+  ] },
+  { category: 'Old screens', items: [
+    ['Amber CRT', 'dark', '#0C0800', '#161005', '#6E5200', '#FFDA8F', '#FFB000', '#FFE3A6', 'One phosphor, no other colour.'],
+    ['Paper Display', 'light', '#E6E6E1', '#F8F8F4', '#A6A69E', '#161616', '#2F2F2F', '#55554F', 'Grey paper and black ink. No colour at all.'],
+    ['Broadcast Text', 'dark', '#000000', '#0C0C14', '#4646A8', '#FFFFFF', '#00E5FF', '#FFF200', 'Page 100: cyan and yellow on black.'],
+    ['Tape Tracking', 'dark', '#0E0B14', '#181322', '#5B4180', '#EDE8F5', '#FF62D9', '#39F0C8', 'Tape-head magenta and mint.'],
+    ['Gas Plasma', 'dark', '#100503', '#1B0A06', '#80301A', '#FFDFD4', '#FF7A52', '#FFAE8C', 'The orange glow of a plasma panel.'],
+    ['Pocket Calculator', 'light', '#C3CDB2', '#DCE3CF', '#7E8B6D', '#1C2416', '#2F4A22', '#4F4A22', 'Liquid-crystal green-grey.']
+  ] },
+  { category: 'Materials', items: [
+    ['Copper Patina', 'dark', '#0F1716', '#172322', '#456E66', '#EAF4F1', '#5FC7AE', '#E29A6A', 'Verdigris with the copper showing through.'],
+    ['Chalkboard', 'dark', '#12201A', '#1A2C24', '#54745F', '#F1F5EC', '#F2E9A0', '#A9D7F0', 'Yellow and blue chalk on green slate.'],
+    ['Kraft Paper', 'light', '#D6BF9B', '#EBDABC', '#8F7148', '#2A1E0F', '#6B3410', '#1F4D57', 'Brown wrapping paper and a fountain pen.'],
+    ['Porcelain', 'light', '#EEF1F9', '#FFFFFF', '#B5C2DF', '#1B2236', '#2B4CC4', '#A33A55', 'Glazed white with cobalt.'],
+    ['Walnut', 'dark', '#150E09', '#221811', '#6B4C34', '#F3E8DC', '#DDA870', '#9FBF9A', 'Oiled wood and sage.'],
+    ['Poured Concrete', 'light', '#D2D4D0', '#E8E9E6', '#8E918B', '#1B1C1A', '#80370A', '#2F4F6F', 'Flat grey with a rust accent.']
+  ] }
+];
+
+(function () {
+  function mix(a, b, t) {
+    var out = '#';
+    for (var i = 1; i < 7; i += 2) {
+      var v = Math.round(parseInt(a.substr(i, 2), 16) * t + parseInt(b.substr(i, 2), 16) * (1 - t));
+      out += (v < 16 ? '0' : '') + v.toString(16);
+    }
+    return out.toUpperCase();
   }
-  function hlxCheckIcon() {
-    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+  function lum(hex) {
+    var c = [1, 3, 5].map(function (i) {
+      var v = parseInt(hex.substr(i, 2), 16) / 255;
+      return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
   }
-  function hlxWarnIcon() {
-    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L14.71 3.86a2 2 0 0 0-3.42 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>';
+  function ratio(a, b) { var x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+  function on(hex) { return ratio(hex, '#0B0D11') >= ratio(hex, '#FFFFFF') ? '#0B0D11' : '#FFFFFF'; }
+
+  /* The same import format the other presets use. */
+  function shareCode(d) {
+    var name = d[0], mode = d[1], bg = d[2], panel = d[3], border = d[4], text = d[5], accent = d[6], second = d[7];
+    var tint = { enabled: true, mode: mode, accentColor: accent };
+    return JSON.stringify({ hlxThemePresetShareVersion: 1, presets: [{
+      name: name, accentColor: accent, themeMode: mode,
+      colors: { enabled: true, bg: bg, panel: panel, panelAlt: panel, border: border, text: text,
+        textSoft: mix(text, panel, 0.78), mutedIcon: second, accentSecondary: second },
+      typography: { enabled: false, scale: 100, headingWeight: 700, bodyWeight: 400, letterSpacing: 0, uppercaseLabels: false },
+      shape: { enabled: false, radius: 'sharp', borderWidth: 1, shadowElevation: 'subtle' },
+      notification: tint, buttons: tint,
+      checkboxes: { enabled: true, accentColor: accent }, folders: { enabled: true, accentColor: accent }
+    }] });
   }
-  function hlxCopyExecCommand(text) {
+
+  var retired = HLX_PRESET_GALLERY.length && HLX_PRESET_GALLERY[HLX_PRESET_GALLERY.length - 1].category === 'Retired built-ins'
+    ? HLX_PRESET_GALLERY.pop() : null;
+  HLX_NEW_GROUPS.forEach(function (g) {
+    HLX_PRESET_GALLERY.push({ category: g.category, items: g.items.map(function (d) {
+      return { name: d[0], mode: d[1], bg: d[2], panel: d[3], border: d[4], text: d[5], accent: d[6], secondary: d[7], note: d[8], isNew: true, share: shareCode(d) };
+    }) });
+  });
+  if (retired) HLX_PRESET_GALLERY.push(retired);
+
+  var ALL = [];
+  HLX_PRESET_GALLERY.forEach(function (g, gi) {
+    g.items.forEach(function (item, ii) {
+      item.id = 'p_' + gi + '_' + ii;
+      item.group = g.category;
+      if (!item.panel) item.panel = JSON.parse(item.share).presets[0].colors.panel;
+      ALL.push(item);
+    });
+  });
+
+  var ICON_COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>';
+  var ICON_DONE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+  var current = null;
+  var THEME_VARS = ['--bg', '--panel', '--ink', '--body', '--mute', '--dim', '--line', '--line-soft', '--tc', '--tc2', '--tc-on'];
+
+  function el(id) { return document.getElementById(id); }
+  function byName(name) { return ALL.filter(function (i) { return i.name === name; })[0]; }
+  function byId(id) { return ALL.filter(function (i) { return i.id === id; })[0]; }
+
+  /* Moves a colour toward black or white until it can be read on both the page
+     and its panels. */
+  function fit(colour, bg, panel) {
+    var end = on(bg), c = colour;
+    for (var t = 0.92; Math.min(ratio(c, bg), ratio(c, panel)) < 4.6 && t >= 0; t -= 0.08) c = mix(colour, end, t);
+    return c;
+  }
+
+  /* The whole page takes the preset's colours. */
+  function show(item) {
+    if (!item) return;
+    current = item;
+    // A panel far lighter or darker than the page would leave no one text colour
+    // readable on both; keep it close to the page in that case.
+    // A mid-tone page can't carry small text; deepen it until it can.
+    var bg = item.bg;
+    for (var d = 0.95; ratio(bg, on(bg)) < 7 && d >= 0.4; d -= 0.05) bg = mix(item.bg, ratio(item.bg, '#000000') > ratio(item.bg, '#FFFFFF') ? '#FFFFFF' : '#000000', d);
+    var panel = ratio(item.panel, bg) > 1.6 ? mix(on(bg), bg, 0.05) : item.panel;
+    var tc = fit(item.accent, bg, panel);
+    var values = [bg, panel, fit(item.text, bg, panel),
+      fit(mix(item.text, bg, 0.84), bg, panel),
+      fit(mix(item.text, bg, 0.74), bg, panel),
+      fit(mix(item.text, bg, 0.66), bg, panel),
+      mix(item.text, bg, 0.18), mix(item.text, bg, 0.11),
+      tc, fit(item.secondary, bg, panel), on(tc)];
+    for (var i = 0; i < THEME_VARS.length; i++) document.body.style.setProperty(THEME_VARS[i], values[i]);
+    document.body.classList.add('pg-themed');
+    el('pg-dock-name').textContent = item.name;
+    el('pg-dock-mode').textContent = item.mode === 'light' ? 'Light theme' : 'Dark theme';
+    el('pg-dock-swatch').innerHTML = swatch(item);
+    el('pg-dock-copy').setAttribute('data-copy', item.id);
+    el('pg-dock-copy').setAttribute('aria-label', 'Copy the import code for ' + item.name);
+    el('pg-dock').hidden = false;
+    mark();
+  }
+
+  function reset() {
+    current = null;
+    for (var i = 0; i < THEME_VARS.length; i++) document.body.style.removeProperty(THEME_VARS[i]);
+    document.body.classList.remove('pg-themed');
+    el('pg-dock').hidden = true;
+    el('pg-manual').hidden = true;
+    mark();
+  }
+
+  function swatch(item) {
+    return '<i style="background:' + item.bg + '"></i><i style="background:' + item.accent + '"></i><i style="background:' + item.secondary + '"></i>';
+  }
+
+  function row(item) {
+    var tags = (item.mode === 'light' ? ['Light'] : []).concat(item.isNew ? ['New'] : [], item.builtin ? ['Default'] : []);
+    return '<li class="pg-row" data-id="' + item.id + '">' +
+      '<button type="button" class="pg-pick" aria-pressed="false">' +
+        '<span class="pg-swatch" aria-hidden="true">' + swatch(item) + '</span>' +
+        '<span class="pg-name">' + item.name + '</span>' +
+        '<span class="pg-tags">' + tags.join(' · ') + '</span>' +
+      '</button>' +
+      '<button type="button" class="pg-copy" data-copy="' + item.id + '" aria-label="Copy the import code for ' + item.name + '" title="Copy import code">' + ICON_COPY + '</button>' +
+    '</li>';
+  }
+
+  function section(title, items) {
+    return '<section class="pg-group"><h2>' + title + '<span>' + items.length + '</span></h2><ul>' + items.map(row).join('') + '</ul></section>';
+  }
+
+  function render() {
+    var q = el('pg-search').value.trim().toLowerCase();
+    var mode = document.querySelector('input[name="pg-mode"]:checked').value;
+    var group = el('pg-group').value;
+    var html = '', shown = 0;
+    if (!q && !group && mode === 'all') {
+      html += section('Popular right now', HLX_FEATURED_NAMES.map(byName).filter(Boolean));
+    }
+    HLX_PRESET_GALLERY.forEach(function (g) {
+      if (group && g.category !== group) return;
+      var items = g.items.filter(function (it) {
+        return (!q || (it.name + ' ' + it.group).toLowerCase().indexOf(q) !== -1) && (mode === 'all' || it.mode === mode);
+      });
+      if (!items.length) return;
+      shown += items.length;
+      html += section(g.category, items);
+    });
+    el('preset-gallery').innerHTML = html ||
+      '<p class="pg-empty">No preset matches that. <button type="button" id="pg-clear">Show all presets</button></p>';
+    el('pg-count').textContent = shown + (shown === 1 ? ' preset' : ' presets');
+    mark();
+  }
+
+  function mark() {
+    var rows = document.querySelectorAll('.pg-row');
+    for (var i = 0; i < rows.length; i++) {
+      var sel = !!current && rows[i].getAttribute('data-id') === current.id;
+      rows[i].classList.toggle('is-on', sel);
+      rows[i].querySelector('.pg-pick').setAttribute('aria-pressed', sel ? 'true' : 'false');
+    }
+  }
+
+  function legacyCopy(text) {
     var ta = document.createElement('textarea');
     ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; ta.style.top = '0'; ta.style.left = '0';
     document.body.appendChild(ta); ta.focus(); ta.select();
@@ -27,197 +211,70 @@ var HLX_FEATURED_DESC = {
     document.body.removeChild(ta);
     return done;
   }
-  function hlxManualCopyPanel() {
-    var panel = document.getElementById('hlx-manual-copy');
-    if (panel) return panel;
-    panel = document.createElement('div');
-    panel.id = 'hlx-manual-copy';
-    panel.className = 'hlx-manual-copy';
-    panel.innerHTML = '<div class="hlx-manual-copy-label">This page can&rsquo;t reach the clipboard here &mdash; select the code and press Ctrl+C</div><input type="text" class="hlx-manual-copy-input" readonly /><button type="button" class="hlx-manual-copy-close" aria-label="Close">&times;</button>';
-    document.body.appendChild(panel);
-    panel.querySelector('.hlx-manual-copy-close').addEventListener('click', function () { panel.classList.remove('visible'); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') panel.classList.remove('visible'); });
-    return panel;
+  function manualCopy(text) {
+    var panel = el('pg-manual');
+    panel.hidden = false;
+    var input = panel.querySelector('input');
+    input.value = text; input.focus(); input.select();
   }
-  function hlxShowManualCopy(text) {
-    var panel = hlxManualCopyPanel();
-    var input = panel.querySelector('.hlx-manual-copy-input');
-    input.value = text;
-    panel.classList.add('visible');
-    input.focus();
-    input.select();
-  }
-  function hlxFindPreset(id) {
-    var parts = id.split('_');
-    return HLX_PRESET_GALLERY[parseInt(parts[1], 10)].items[parseInt(parts[2], 10)];
-  }
-  function hlxFindPresetIdByName(name) {
-    for (var gi = 0; gi < HLX_PRESET_GALLERY.length; gi++) {
-      var items = HLX_PRESET_GALLERY[gi].items;
-      for (var ii = 0; ii < items.length; ii++) { if (items[ii].name === name) return 'p_' + gi + '_' + ii; }
+  function copy(item, btn) {
+    var focused = document.activeElement;
+    var done = false;
+    function success() {
+      if (done) return;
+      done = true;
+      var label = btn.querySelector('.pg-copy-label');
+      if (label) label.textContent = 'Copied';
+      else btn.innerHTML = ICON_DONE;
+      el('pg-said').textContent = item.name + ' import code copied';
+      clearTimeout(btn.pgTimer);
+      btn.pgTimer = setTimeout(function () {
+        if (label) label.textContent = 'Copy import code';
+        else btn.innerHTML = ICON_COPY;
+      }, 2000);
     }
-    return null;
-  }
-  function hlxCopyPreset(id, btn) {
-    var text = hlxFindPreset(id).share;
-    var original = btn.innerHTML;
-    var resolved = false;
-    function showSuccess() {
-      if (resolved) return;
-      resolved = true;
-      btn.innerHTML = hlxCheckIcon();
-      btn.classList.remove('copy-failed');
-      btn.classList.add('copied');
-      setTimeout(function () { btn.innerHTML = original; btn.classList.remove('copied'); }, 1400);
-    }
-    function showFailure() {
-      if (resolved) return;
-      resolved = true;
-      btn.innerHTML = hlxWarnIcon();
-      btn.classList.add('copy-failed');
-      hlxShowManualCopy(text);
-      setTimeout(function () { btn.innerHTML = original; btn.classList.remove('copy-failed'); }, 2200);
-    }
-    var execOk = hlxCopyExecCommand(text);
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () {
-        if (!execOk) showSuccess();
-      }, function () {
-        if (!execOk) showFailure();
-      });
-    } else if (!execOk) {
-      showFailure();
-    }
-    if (execOk) showSuccess();
-  }
-  function hlxRenderGallery() {
-    var mount = document.getElementById('preset-gallery');
-    if (!mount) return;
-    var html = '';
-    HLX_PRESET_GALLERY.forEach(function (group, gi) {
-      html += '<div class="chapter"><div class="chapter-top"><div class="chapter-num n' + (gi + 2) + '"></div><div class="chapter-meta"><div class="chapter-name">' + group.category + '</div>' + (group.note ? '<div class="chapter-note">' + group.note + '</div>' : '') + '</div></div><div class="pitem-cat">';
-      group.items.forEach(function (item, ii) {
-        var id = 'p_' + gi + '_' + ii;
-        html += '<div class="pitem-row" id="card_' + id + '" data-reveal data-preset-id="' + id + '">'
-          + '<div class="pswatch"><span style="background:' + item.bg + '"></span><span style="background:' + item.accent + '"></span><span style="background:' + item.secondary + '"></span></div>'
-          + '<div class="pitem-name">' + item.name + (item.builtin ? '<span class="pitem-builtin">Default</span>' : '') + '</div>'
-          + '<div class="pitem-mode">' + item.mode + '</div>'
-          + '<div class="pitem-desc"></div>'
-          + '<button type="button" class="pcopy" title="Copy import code" data-copy-id="' + id + '">' + hlxCopyIcon() + '</button>'
-          + '</div>';
-      });
-      html += '</div></div>';
-    });
-    mount.innerHTML = html;
-  }
-  function hlxRenderFeatured() {
-    var mount = document.getElementById('featured-presets');
-    if (!mount) return;
-    var html = '';
-    HLX_FEATURED_NAMES.forEach(function (name) {
-      var id = hlxFindPresetIdByName(name);
-      if (!id) return;
-      var item = hlxFindPreset(id);
-      html += '<div class="featured-item" id="fcard_' + id + '" data-preset-id="' + id + '" style="background:' + item.bg + '; color:' + item.text + ';">'
-        + '<div class="featured-name">' + item.name + (item.builtin ? '<span class="featured-builtin">Default</span>' : '') + '</div>'
-        + '<div class="featured-desc">' + (HLX_FEATURED_DESC[item.name] || '') + '</div>'
-        + '<div class="featured-foot"><span class="featured-mode">' + item.mode + '</span>'
-        + '<button type="button" class="featured-copy" title="Copy import code" data-copy-id="' + id + '">' + hlxCopyIcon() + '</button></div>'
-        + '</div>';
-    });
-    mount.innerHTML = html;
-  }
-  function hlxPreviewPresetInner(id) {
-    var item = hlxFindPreset(id);
-    if (!item) return;
-    var root = document.body;
-    if (!HLX_ORIGINAL_VARS) {
-      var cs = getComputedStyle(root);
-      HLX_ORIGINAL_VARS = { bg: cs.getPropertyValue('--bg'), ink: cs.getPropertyValue('--ink'), tc: cs.getPropertyValue('--tc'), tc2: cs.getPropertyValue('--tc2') };
-    }
-    root.style.setProperty('--bg', item.bg);
-    root.style.setProperty('--ink', item.text);
-    root.style.setProperty('--tc', item.accent);
-    root.style.setProperty('--tc2', item.secondary);
-    document.querySelectorAll('.pitem-row.active-preview, .featured-item.active-preview').forEach(function (el) { el.classList.remove('active-preview'); });
-    var card = document.getElementById('card_' + id);
-    if (card) card.classList.add('active-preview');
-    var fcard = document.getElementById('fcard_' + id);
-    if (fcard) fcard.classList.add('active-preview');
-    var nameEl = document.getElementById('preview-name');
-    if (nameEl) nameEl.textContent = item.name;
-    var banner = document.getElementById('preview-banner');
-    if (banner) banner.classList.add('active');
-  }
-  function hlxStopAuto() {
-    if (hlxAutoTimer) { clearInterval(hlxAutoTimer); hlxAutoTimer = null; }
-    var bar = document.getElementById('auto-progress-bar');
-    if (bar) { bar.classList.remove('running'); bar.classList.add('paused'); }
-  }
-  function hlxRestartProgress() {
-    var bar = document.getElementById('auto-progress-bar');
-    if (!bar) return;
-    bar.classList.remove('running', 'paused');
-    void bar.offsetWidth;
-    bar.classList.add('running');
-  }
-  function hlxAutoAdvance() {
-    hlxAutoIndex = (hlxAutoIndex + 1) % HLX_FEATURED_NAMES.length;
-    hlxPreviewPresetInner(hlxFindPresetIdByName(HLX_FEATURED_NAMES[hlxAutoIndex]));
-    hlxRestartProgress();
-  }
-  function hlxStartAuto() {
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    hlxStopAuto();
-    hlxAutoTimer = setInterval(hlxAutoAdvance, 5000);
-  }
-  function hlxResetPreview() {
-    hlxStopAuto();
-    if (!HLX_ORIGINAL_VARS) return;
-    var root = document.body;
-    root.style.setProperty('--bg', HLX_ORIGINAL_VARS.bg);
-    root.style.setProperty('--ink', HLX_ORIGINAL_VARS.ink);
-    root.style.setProperty('--tc', HLX_ORIGINAL_VARS.tc);
-    root.style.setProperty('--tc2', HLX_ORIGINAL_VARS.tc2);
-    document.querySelectorAll('.pitem-row.active-preview, .featured-item.active-preview').forEach(function (el) { el.classList.remove('active-preview'); });
-    var banner = document.getElementById('preview-banner');
-    if (banner) banner.classList.remove('active');
+    function fail() { if (!done) { done = true; manualCopy(item.share); } }
+    var ok = legacyCopy(item.share);
+    if (focused && focused.focus) focused.focus({ preventScroll: true });
+    if (ok) return success();
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(item.share).then(success, fail);
+    else fail();
   }
 
-  function hlxRenderBuiltinCount() {
-    var el = document.getElementById('builtin-count');
-    if (!el) return;
-    var n = 0;
-    HLX_PRESET_GALLERY.forEach(function (g) { g.items.forEach(function (it) { if (it.builtin) n++; }); });
-    var words = { 0: 'zero', 1: 'one', 2: 'two', 3: 'three', 4: 'four', 5: 'five', 6: 'six', 7: 'seven', 8: 'eight', 9: 'nine', 10: 'ten', 11: 'eleven', 12: 'twelve', 13: 'thirteen', 14: 'fourteen', 15: 'fifteen', 16: 'sixteen', 17: 'seventeen', 18: 'eighteen', 19: 'nineteen', 20: 'twenty' };
-    el.textContent = words[n] || String(n);
-  }
   function init() {
-    if (!document.getElementById('preset-gallery')) return;
-    hlxRenderGallery();
-    hlxRenderFeatured();
-    hlxRenderBuiltinCount();
+    if (!el('preset-gallery')) return;
+    var select = el('pg-group');
+    HLX_PRESET_GALLERY.forEach(function (g) {
+      var o = document.createElement('option');
+      o.value = g.category; o.textContent = g.category;
+      select.appendChild(o);
+    });
+    if (el('builtin-count')) el('builtin-count').textContent = String(ALL.filter(function (i) { return i.builtin; }).length);
+
+    el('pg-search').addEventListener('input', render);
+    select.addEventListener('change', render);
+    var modes = document.querySelectorAll('input[name="pg-mode"]');
+    for (var m = 0; m < modes.length; m++) modes[m].addEventListener('change', render);
 
     document.addEventListener('click', function (e) {
-      var copyBtn = e.target.closest('[data-copy-id]');
-      if (copyBtn) { e.stopPropagation(); hlxCopyPreset(copyBtn.getAttribute('data-copy-id'), copyBtn); return; }
-      var resetBtn = e.target.closest('.preview-reset');
-      if (resetBtn) { hlxResetPreview(); return; }
-      var card = e.target.closest('[data-preset-id]');
-      if (card) { hlxStopAuto(); hlxPreviewPresetInner(card.getAttribute('data-preset-id')); }
+      var t = e.target.closest ? e.target : e.target.parentNode;
+      var c = t.closest('[data-copy]');
+      if (c) { var item = byId(c.getAttribute('data-copy')); show(item); copy(item, c); return; }
+      var p = t.closest('.pg-pick');
+      if (p) return show(byId(p.parentNode.getAttribute('data-id')));
+      if (t.closest('#pg-reset')) return reset();
+      if (t.closest('#pg-clear')) {
+        el('pg-search').value = ''; select.value = '';
+        document.querySelector('input[name="pg-mode"][value="all"]').checked = true;
+        return render();
+      }
+      if (t.closest('#pg-manual button')) el('pg-manual').hidden = true;
     });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') el('pg-manual').hidden = true; });
 
-    var featured = document.getElementById('featured-presets');
-    var gallery = document.getElementById('preset-gallery');
-    if (featured) featured.addEventListener('mouseenter', hlxStopAuto, true);
-    if (gallery) gallery.addEventListener('mouseenter', hlxStopAuto, true);
-
-    hlxStartAuto();
+    render();
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
-    init();
-  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
 })();

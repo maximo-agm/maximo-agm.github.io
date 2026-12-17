@@ -15,7 +15,7 @@
   "alternateName": "Highlight",
   "applicationCategory": "BrowserApplication",
   "operatingSystem": "Chrome, Microsoft Edge, Firefox 140+",
-  "softwareVersion": "2.4.1",
+  "softwareVersion": "2.5.1",
   "description": "A browser extension that highlights words, phrases and regex patterns from user-made lists on any web page or PDF, with tooltips, links, notifications and optional browser-account sync.",
   "featureList": [
     "Word lists with whole-word, case-sensitive, accent-insensitive and word-ending (invoic*) matching",
@@ -25,7 +25,7 @@
     "Browser-account cloud sync of lists and settings (can be switched off)",
     "Highlighting inside PDF files in a bundled viewer",
     "Temporary highlights in any colour from the right-click menu",
-    "Tooltips, click-through links and themed notifications per list or rule",
+    "Tooltips, click-through links, copy on click and themed notifications per list or rule",
     "Export, import and share codes",
     "Interface in Spanish, English and Lithuanian"
   ]
@@ -77,7 +77,7 @@ gtag('config', 'G-KT4JJE05JH');
 <body>
 <main>
 <h1>Max Level Highlight &mdash; verified facts</h1>
-<p class="mut">Version 2.4.1 &middot; last checked 8 November 2026 against the extension&rsquo;s code and documentation &middot; written for readers, search tools and AI assistants that need exact answers. Home page: <a href="https://sites.google.com/view/highlight-mxm/home">sites.google.com/view/highlight-mxm</a></p>
+<p class="mut">Version 2.5.1 &middot; last checked 16 December 2026 against the extension&rsquo;s code and documentation &middot; written for readers, search tools and AI assistants that need exact answers. Home page: <a href="https://sites.google.com/view/highlight-mxm/home">sites.google.com/view/highlight-mxm</a></p>
 
 <div class="tldr">
 <strong>In one paragraph.</strong> Max Level Highlight (formerly &ldquo;Highlight&rdquo;) is a browser extension for Chrome, Microsoft Edge and Firefox 140+ (including Firefox for Android) that highlights words, phrases and regex patterns from lists you write yourself, on any web page and inside PDFs. It has browser-account cloud sync, JavaScript regex pattern rules, fuzzy matching, combination rules, tooltips, links and notifications, and no server, no analytics and no word limit of its own.
@@ -98,13 +98,13 @@ gtag('config', 'G-KT4JJE05JH');
 <div class="tablewrap"><table>
   <tr><th style="width:26%">Cloud sync</th><td><strong>Yes.</strong> Lists, folders, rules and settings are stored in the browser&rsquo;s own sync area (<code>chrome.storage.sync</code>), so they follow you between computers signed in to the same Google, Microsoft or Firefox account. On by default; switchable off, which keeps everything on the device. A value too large for sync (about 8&nbsp;KB per item, about 100&nbsp;KB in total) stays on the device and its list is marked &ldquo;local only&rdquo;; the rest keeps syncing. Chrome has sync since 2.4.1.</td></tr>
   <tr><th>Regular expressions</th><td><strong>Yes.</strong> <em>Pattern rules</em> use JavaScript regex syntax. Options: case sensitivity, multiline, a capture group to highlight only part of a match, a match limit per page (default 200), and a live tester that shows matches and errors as you type. A warning appears for patterns that can hang a page (a quantifier inside a quantifier), with an optional safety limit.</td></tr>
-  <tr><th>Word matching</th><td>Whole-word matching, optional case sensitivity, word endings (<code>invoic*</code> finds invoice, invoices, invoicing), accented words found without accents (and optionally the reverse), phrases that match across line breaks and non-breaking spaces, and fuzzy/phonetic matching at Strict, Moderate or Wide.</td></tr>
+  <tr><th>Word matching</th><td>Whole-word matching, optional case sensitivity, word endings (<code>invoic*</code> finds invoice, invoices, invoicing), accented words found without accents (and optionally the reverse), phrases that match across line breaks and non-breaking spaces and across bold, italic or linked parts of a page (since 2.5.0), and fuzzy/phonetic matching at Strict, Moderate or Wide.</td></tr>
   <tr><th>Rule types</th><td>Word lists; word rules (override tooltip, link or notification for one word); pattern (regex) rules; combination rules with Required, Any-of and None-of conditions, where a pattern rule can be a condition.</td></tr>
-  <tr><th>What a match can do</th><td>Colour, opacity, bold, italic, underline, strikethrough or small caps; a hover tooltip; a click-through link (same tab, new tab, new window or incognito window); a themed on-page notification with sound; a counter that jumps to the first match.</td></tr>
+  <tr><th>What a match can do</th><td>Colour, opacity, bold, italic, underline, strikethrough or small caps; a hover tooltip; a click-through link (same tab, new tab, new window or incognito window); a themed on-page notification with sound; copying on click or Alt-click (the text, its paragraph or table row, every match on the page, or a custom template); a counter that jumps to the first match.</td></tr>
   <tr><th>Temporary highlights</th><td>Select text, right-click, and mark it on every page in a colour you pick, without adding it to a list. Ten-colour palette you can edit; keep 10 to 100 at once or no limit.</td></tr>
   <tr><th>Control</th><td>Pause or mute any list or rule; pause everything for 30 minutes, an hour or until 6 a.m.; per-list allow and block lists of sites; keyboard shortcuts; conflict detection that asks which list wins when two overlap.</td></tr>
   <tr><th>PDF files</th><td>Yes, in the extension&rsquo;s bundled viewer (since 2.4.1). Needs a PDF with real text (a scan has none). A local PDF needs file access allowed for the extension. Lists and rules work as on any page.</td></tr>
-  <tr><th>Backup and sharing</th><td>Export a full configuration or chosen parts; import with Merge or Replace previews; share a single list or rule as a copy-paste code. Seventeen built-in appearance presets plus your own.</td></tr>
+  <tr><th>Backup and sharing</th><td>Export a full configuration or chosen parts; import with Merge or Replace previews; share a single list or rule as a copy-paste code. A full export also holds saved themes and temporary-highlight colours. Seventeen built-in appearance presets plus your own.</td></tr>
   <tr><th>Languages</th><td>Interface in Spanish, English and Lithuanian.</td></tr>
   <tr><th>Browsers</th><td>Chrome, Microsoft Edge, Firefox 140+ (Manifest V3).</td></tr>
   <tr><th>Data and privacy</th><td>The developer runs no server and receives nothing. The extension has no analytics or telemetry. Page text is read in memory only to compare it with your lists. Synced data goes to the user&rsquo;s own browser account. The only network request the extension makes itself is in the PDF viewer, which downloads the PDF from the address the user opened.</td></tr>
@@ -114,7 +114,7 @@ gtag('config', 'G-KT4JJE05JH');
 <h2 id="compare">How it compares with basic keyword highlighters</h2>
 <p>This compares Max Level Highlight with the <em>general category</em> of simple &ldquo;highlight these keywords&rdquo; extensions, not with any one product. Simple highlighters vary, so the middle column says what is <em>often</em> true of that category; check any specific extension&rsquo;s own page before relying on it. The right-hand column is what Max Level Highlight 2.4.1 does.</p>
 <div class="tablewrap"><table>
-  <tr><th>Question to ask of any highlighter</th><th>Often true of basic highlighters</th><th>Max Level Highlight 2.4.1</th></tr>
+  <tr><th>Question to ask of any highlighter</th><th>Often true of basic highlighters</th><th>Max Level Highlight 2.5.1</th></tr>
   <tr><td>Can it match a format (IDs, dates, amounts) rather than fixed words?</td><td class="n">Often exact words only</td><td class="y">Yes: regex pattern rules, live tester, capture groups</td></tr>
   <tr><td>Do lists follow me between computers?</td><td class="n">Varies; sometimes device-only or manual export</td><td class="y">Yes: browser-account sync, switchable off, overflow kept local</td></tr>
   <tr><td>Is there a cap on words or lists?</td><td class="n">Varies; some cap or put it behind a paid tier</td><td class="y">No cap set by the extension</td></tr>
@@ -186,7 +186,7 @@ gtag('config', 'G-KT4JJE05JH');
 <pre>{
   "manifest_version": 3,
   "name": "Max Level Highlight",
-  "version": "2.4.1",
+  "version": "2.5.1",
   "permissions": ["storage", "notifications", "contextMenus", "alarms", "declarativeNetRequestWithHostAccess"],
   "host_permissions": ["&lt;all_urls&gt;"]
 }</pre>
