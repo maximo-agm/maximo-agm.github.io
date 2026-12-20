@@ -11,7 +11,7 @@
     {label:'LEARN & EXPLORE',items:[
       {label:'Getting started',href:'learn-and-explore/getting-started'},
       {label:'Feature tour',href:'learn-and-explore/feature-tour'},
-      {label:'Pattern rules',href:'learn-and-explore/regex-rules'},
+      {label:'Regex rules',href:'learn-and-explore/regex-rules'},
       {label:'Presets',href:'learn-and-explore/Presets220'},
       {label:'FAQ',href:'learn-and-explore/faq-and-troubleshooting'}
     ]},
@@ -20,7 +20,8 @@
         {label:'v2.1.0 — Inkfall',href:'changelogs/chrome-changelogs/210Chrome-A7K29Xm4'},
         {label:'v2.4.1 — The Siege of Sealed Tomes',href:'changelogs/chrome-changelogs/241Chrome-Wqc6WhuR'},
         {label:'v2.5.0 — The Undertow',href:'changelogs/chrome-changelogs/250Chrome-NuvHsrUP'},
-        {label:'v2.5.1 — The Overgrowth',href:'changelogs/chrome-changelogs/251Chrome-Hn4TzB9c'}
+        {label:'v2.5.1 — The Overgrowth',href:'changelogs/chrome-changelogs/251Chrome-Hn4TzB9c'},
+        {label:'v2.5.2 — The Gilded Audit',href:'changelogs/chrome-changelogs/252Chrome-Kd7RmX2p'}
       ]},
       {label:'Edge',tc:'t-edge',items:[
         {label:'v2.3.1 — The Starbound Exodus',href:'changelogs/edge-changelogs/231Edge-EsufWHwz'},
@@ -30,7 +31,8 @@
         {label:'v2.4.0 — The Stopped Hour',href:'changelogs/edge-changelogs/240Edge-Vb4bFpIu'},
         {label:'v2.4.1 — The Siege of Sealed Tomes',href:'changelogs/edge-changelogs/241Edge-kimVrxWV'},
         {label:'v2.5.0 — The Undertow',href:'changelogs/edge-changelogs/250Edge-3gS4wA5F'},
-        {label:'v2.5.1 — The Overgrowth',href:'changelogs/edge-changelogs/251Edge-Vy2MpX6e'}
+        {label:'v2.5.1 — The Overgrowth',href:'changelogs/edge-changelogs/251Edge-Vy2MpX6e'},
+        {label:'v2.5.2 — The Gilded Audit',href:'changelogs/edge-changelogs/252Edge-Zg4HvB6s'}
       ]},
       {label:'Firefox',tc:'t-firefox',items:[
         {label:'v2.3.0 — The Hollow Covenant',href:'changelogs/firefox-changelogs/230Firefox-F4h6T2z9'},
@@ -41,7 +43,8 @@
         {label:'v2.4.0 — The Stopped Hour',href:'changelogs/firefox-changelogs/240Firefox-L8AC5DJ8'},
         {label:'v2.4.1 — The Siege of Sealed Tomes',href:'changelogs/firefox-changelogs/241Firefox-A4UnIWts'},
         {label:'v2.5.0 — The Undertow',href:'changelogs/firefox-changelogs/250Firefox-vh2EqsNC'},
-        {label:'v2.5.1 — The Overgrowth',href:'changelogs/firefox-changelogs/251Firefox-Rw7LqK3d'}
+        {label:'v2.5.1 — The Overgrowth',href:'changelogs/firefox-changelogs/251Firefox-Rw7LqK3d'},
+        {label:'v2.5.2 — The Gilded Audit',href:'changelogs/firefox-changelogs/252Firefox-Jt5QwN8r'}
       ]}
     ]},
     {key:'ideas',label:'IDEAS & FEEDBACK',href:'ideas-and-feedback'}
