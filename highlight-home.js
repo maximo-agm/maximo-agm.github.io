@@ -21,7 +21,10 @@
         var target=document.getElementById(a.getAttribute('href').slice(1));
         if(!target)return;
         e.preventDefault();
-        target.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+        /* Scroll only this page's own viewport. scrollIntoView also scrolls the
+           Google Sites page around the embed, which leaves blank space under it. */
+        var y=target.getBoundingClientRect().top+window.pageYOffset-20;
+        window.scrollTo({top:Math.max(0,y),behavior:reduce?'auto':'smooth'});
       });
     });
   }
@@ -50,7 +53,7 @@
     h.classList.add('is-glitch');
   });
 
-  var SEL='[data-reveal],h1,.ch-num,.chapter-num,.srule,.next,.rail,.ident,.toc,.form-embed,.chapter-top';
+  var SEL='[data-reveal],.ch-num,.chapter-num,.srule,.next,.rail,.ident,.toc,.form-embed,.chapter-top';
   var io=new IntersectionObserver(function(es){
     es.forEach(function(e){
       if(!e.isIntersecting)return;
