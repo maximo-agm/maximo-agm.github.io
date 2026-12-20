@@ -28,7 +28,7 @@
       var source = pat.value;
       var text = sample.value;
       status.className = "play-status";
-      if (!source) { out.textContent = text; status.textContent = "Enter a pattern above."; return; }
+      if (!source) { out.textContent = text; status.textContent = "Enter a regex above."; return; }
       var groupNum = parseInt(cg.value, 10);
       var useGroup = isFinite(groupNum) && groupNum >= 1;
       var flags = "g" + (ci.checked ? "i" : "") + (ml.checked ? "m" : "") + (useGroup ? "d" : "");
@@ -37,7 +37,7 @@
       catch (err) {
         out.textContent = text;
         status.className = "play-status err";
-        status.textContent = "Invalid pattern — " + err.message;
+        status.textContent = "Invalid regex — " + err.message;
         return;
       }
       var html = "", cursor = 0, count = 0, guard = 0, m;
