@@ -104,25 +104,17 @@
     }).observe(document.body,{childList:true,subtree:true});
   }
 })();
-/* TEMP DIAGNOSTIC v2 - passive, remove */
+/* TEMP DIAGNOSTIC v3 - passive, remove */
 (function(){
-  function send(tag,extra){
-    try{
-      var d=document.documentElement,o={tag:tag,t:Date.now()%100000,iH:innerHeight,sY:Math.round(scrollY),dH:d.scrollHeight};
-      for(var k in extra)o[k]=extra[k];
-      window.top.postMessage({hlxdiag:o},'*');
-    }catch(e){}
-  }
+  function send(o){try{window.top.postMessage({hlxdiag3:o},'*');}catch(e){}}
   window.addEventListener('load',function(){
-    var sc=[].map.call(document.scripts,function(s){return s.src?('SRC '+s.src.slice(0,80)):('INLINE '+s.textContent.length+' '+s.textContent.replace(/\s+/g,' ').slice(0,160));});
-    var a=document.querySelector('.toc a[href="#website"]');
-    send('load2',{scripts:sc,toc:a?a.outerHTML.slice(0,160):'none',tocParent:a?a.parentNode.className:'',hlxArmed:document.documentElement.className,hasWebsiteId:!!document.getElementById('website')});
+    var inl=[].filter.call(document.scripts,function(s){return !s.src&&s.textContent.length>1000&&s.textContent.indexOf('hlxdiag3')<0&&s.textContent.indexOf('hlxdiag')<0&&s.textContent.indexOf('hlxSeen')<0;});
+    inl.forEach(function(s,i){
+      var t=s.textContent;
+      if(t.length<4000){for(var p=0;p<t.length;p+=1800)send({k:'full',i:i,p:p,s:t.slice(p,p+1800)});}
+      var re=/scrollTo|scrollIntoView|scrollBy|\.scroll\(|postMessage|scrollTop|focus\(/g,m,n=0,last=-999;
+      while((m=re.exec(t))&&n<40){if(m.index-last<150)continue;last=m.index;n++;send({k:'hit',i:i,at:m.index,len:t.length,s:t.slice(Math.max(0,m.index-140),m.index+220)});}
+    });
+    send({k:'done',n:inl.length});
   });
-  ['pointerdown','mousedown','mouseup','click','hashchange','focusin'].forEach(function(n){
-    window.addEventListener(n,function(e){
-      var t=e.target&&e.target.tagName?(e.target.tagName+'.'+(e.target.className||'').toString().slice(0,20)):'';
-      send('ev-'+n,{tgt:t,dp:e.defaultPrevented,href:(e.target&&e.target.getAttribute)?e.target.getAttribute('href'):''});
-    },true);
-  });
-  window.addEventListener('scroll',function(){send('scroll');},true);
 })();
