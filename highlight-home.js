@@ -104,3 +104,22 @@
     }).observe(document.body,{childList:true,subtree:true});
   }
 })();
+/* TEMP DIAGNOSTIC - passive, remove */
+(function(){
+  function send(tag,extra){
+    try{
+      var d=document.documentElement,o={tag:tag,t:Date.now()%100000,iH:innerHeight,iW:innerWidth,sY:Math.round(scrollY),dH:d.scrollHeight,bH:document.body.scrollHeight,
+        sameTop:window.top===window.parent,hasFE:!!window.frameElement,href:location.href.slice(0,70),tocN:document.querySelectorAll('.toc a[href^="#"]').length,
+        ovH:getComputedStyle(d).overflowY,ovB:getComputedStyle(document.body).overflowY};
+      for(var k in extra)o[k]=extra[k];
+      window.top.postMessage({hlxdiag:o},'*');
+    }catch(e){try{window.top.postMessage({hlxdiag:{tag:'err',m:String(e)}},'*');}catch(_){}}
+  }
+  window.addEventListener('load',function(){send('load');});
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('.toc a');
+    if(!a)return;
+    send('click',{dp:e.defaultPrevented,href:a.getAttribute('href')});
+    [150,600,1500,3000].forEach(function(ms){setTimeout(function(){send('after'+ms);},ms);});
+  },false);
+})();
