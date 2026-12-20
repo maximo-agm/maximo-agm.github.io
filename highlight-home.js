@@ -104,22 +104,25 @@
     }).observe(document.body,{childList:true,subtree:true});
   }
 })();
-/* TEMP DIAGNOSTIC - passive, remove */
+/* TEMP DIAGNOSTIC v2 - passive, remove */
 (function(){
   function send(tag,extra){
     try{
-      var d=document.documentElement,o={tag:tag,t:Date.now()%100000,iH:innerHeight,iW:innerWidth,sY:Math.round(scrollY),dH:d.scrollHeight,bH:document.body.scrollHeight,
-        sameTop:window.top===window.parent,hasFE:!!window.frameElement,href:location.href.slice(0,70),tocN:document.querySelectorAll('.toc a[href^="#"]').length,
-        ovH:getComputedStyle(d).overflowY,ovB:getComputedStyle(document.body).overflowY};
+      var d=document.documentElement,o={tag:tag,t:Date.now()%100000,iH:innerHeight,sY:Math.round(scrollY),dH:d.scrollHeight};
       for(var k in extra)o[k]=extra[k];
       window.top.postMessage({hlxdiag:o},'*');
-    }catch(e){try{window.top.postMessage({hlxdiag:{tag:'err',m:String(e)}},'*');}catch(_){}}
+    }catch(e){}
   }
-  window.addEventListener('load',function(){send('load');});
-  document.addEventListener('click',function(e){
-    var a=e.target.closest&&e.target.closest('.toc a');
-    if(!a)return;
-    send('click',{dp:e.defaultPrevented,href:a.getAttribute('href')});
-    [150,600,1500,3000].forEach(function(ms){setTimeout(function(){send('after'+ms);},ms);});
-  },false);
+  window.addEventListener('load',function(){
+    var sc=[].map.call(document.scripts,function(s){return s.src?('SRC '+s.src.slice(0,80)):('INLINE '+s.textContent.length+' '+s.textContent.replace(/\s+/g,' ').slice(0,160));});
+    var a=document.querySelector('.toc a[href="#website"]');
+    send('load2',{scripts:sc,toc:a?a.outerHTML.slice(0,160):'none',tocParent:a?a.parentNode.className:'',hlxArmed:document.documentElement.className,hasWebsiteId:!!document.getElementById('website')});
+  });
+  ['pointerdown','mousedown','mouseup','click','hashchange','focusin'].forEach(function(n){
+    window.addEventListener(n,function(e){
+      var t=e.target&&e.target.tagName?(e.target.tagName+'.'+(e.target.className||'').toString().slice(0,20)):'';
+      send('ev-'+n,{tgt:t,dp:e.defaultPrevented,href:(e.target&&e.target.getAttribute)?e.target.getAttribute('href'):''});
+    },true);
+  });
+  window.addEventListener('scroll',function(){send('scroll');},true);
 })();
