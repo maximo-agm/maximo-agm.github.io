@@ -15,17 +15,28 @@
   var reduce=false;
   try{reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
 
+  /* Contents shortcuts. Google Sites injects its own script into every embed that
+     handles ANY a[href^="#"] click by calling scrollIntoView on the target, which
+     also scrolls the Google Sites page around the embed and leaves blank space
+     under it (measured 20 Dec 2026). So the links lose their href here: that
+     script then ignores them, and we scroll only this page's own viewport. They
+     stay real links for readers (role, focusable, Enter/Space). */
   function setupToc(){
     [].forEach.call(document.querySelectorAll('.toc a[href^="#"]'),function(a){
-      a.addEventListener('click',function(e){
-        var target=document.getElementById(a.getAttribute('href').slice(1));
+      var id=a.getAttribute('href').slice(1);
+      function go(e){
+        var target=document.getElementById(id);
         if(!target)return;
         e.preventDefault();
-        /* Scroll only this page's own viewport. scrollIntoView also scrolls the
-           Google Sites page around the embed, which leaves blank space under it. */
         var y=target.getBoundingClientRect().top+window.pageYOffset-20;
         window.scrollTo({top:Math.max(0,y),behavior:reduce?'auto':'smooth'});
-      });
+      }
+      a.removeAttribute('href');
+      a.setAttribute('role','link');
+      a.setAttribute('tabindex','0');
+      a.style.cursor='pointer';
+      a.addEventListener('click',go);
+      a.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' ')go(e);});
     });
   }
 
@@ -103,18 +114,4 @@
       });
     }).observe(document.body,{childList:true,subtree:true});
   }
-})();
-/* TEMP DIAGNOSTIC v3 - passive, remove */
-(function(){
-  function send(o){try{window.top.postMessage({hlxdiag3:o},'*');}catch(e){}}
-  window.addEventListener('load',function(){
-    var inl=[].filter.call(document.scripts,function(s){return !s.src&&s.textContent.length>1000&&s.textContent.indexOf('hlxdiag3')<0&&s.textContent.indexOf('hlxdiag')<0&&s.textContent.indexOf('hlxSeen')<0;});
-    inl.forEach(function(s,i){
-      var t=s.textContent;
-      if(t.length<4000){for(var p=0;p<t.length;p+=1800)send({k:'full',i:i,p:p,s:t.slice(p,p+1800)});}
-      var re=/scrollTo|scrollIntoView|scrollBy|\.scroll\(|postMessage|scrollTop|focus\(/g,m,n=0,last=-999;
-      while((m=re.exec(t))&&n<40){if(m.index-last<150)continue;last=m.index;n++;send({k:'hit',i:i,at:m.index,len:t.length,s:t.slice(Math.max(0,m.index-140),m.index+220)});}
-    });
-    send({k:'done',n:inl.length});
-  });
 })();
