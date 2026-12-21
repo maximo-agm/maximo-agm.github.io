@@ -310,13 +310,13 @@ body.theme-legal .stage::after,body.theme-legal .chapter-num::before{display:non
 }
 /* magic runes drifting across the top (added by highlight-home.js) */
 .hlx-runes{position:absolute;left:0;right:0;top:0;height:300px;pointer-events:none;z-index:0;}
-.hlx-runes i{position:absolute;width:34px;height:34px;background:url("noctis-runes.png") no-repeat;background-size:204px 34px;opacity:.55;}
+.hlx-runes i{position:absolute;width:24px;height:24px;background:url("noctis-runes.png") no-repeat;background-size:144px 24px;opacity:.55;}
 .hlx-runes i:nth-child(1){background-position:0 0;left:36%;top:40px;}
-.hlx-runes i:nth-child(2){background-position:-34px 0;left:52%;top:110px;}
-.hlx-runes i:nth-child(3){background-position:-68px 0;left:68%;top:30px;}
-.hlx-runes i:nth-child(4){background-position:-102px 0;left:82%;top:150px;}
-.hlx-runes i:nth-child(5){background-position:-136px 0;left:24%;top:170px;}
-.hlx-runes i:nth-child(6){background-position:-170px 0;left:60%;top:60px;}
+.hlx-runes i:nth-child(2){background-position:-24px 0;left:52%;top:110px;}
+.hlx-runes i:nth-child(3){background-position:-48px 0;left:68%;top:30px;}
+.hlx-runes i:nth-child(4){background-position:-72px 0;left:82%;top:150px;}
+.hlx-runes i:nth-child(5){background-position:-96px 0;left:24%;top:170px;}
+.hlx-runes i:nth-child(6){background-position:-120px 0;left:60%;top:60px;}
 body.theme-legal .hlx-runes{display:none;}
 @media(max-width:600px){
   .hlx-runes{height:230px;}
@@ -330,9 +330,9 @@ body.theme-legal .hlx-runes{display:none;}
   .hlx-runes i:nth-child(5){animation:hlxRune5 36s ease-in-out infinite;}
   .hlx-runes i:nth-child(6){animation:hlxRune6 36s ease-in-out infinite;}
 }
-@keyframes hlxRune1{0%,100%{left:36%;top:40px;transform:rotate(0deg);opacity:.5;}8%,22%{left:calc(50% - 108px);top:calc(clamp(40px,6vw,96px) / 2 - 17px);transform:rotate(0deg);opacity:.85;}42%{left:14%;top:140px;transform:rotate(-18deg);opacity:.65;}62%{left:30%;top:20px;transform:rotate(10deg);opacity:.35;}82%{left:58%;top:90px;transform:rotate(22deg);opacity:.65;}}
-@keyframes hlxRune2{0%,100%{left:52%;top:110px;transform:rotate(0deg);opacity:.5;}8%,22%{left:calc(50% - 72px);top:calc(clamp(40px,6vw,96px) / 2 - 17px);transform:rotate(0deg);opacity:.85;}42%{left:72%;top:20px;transform:rotate(24deg);opacity:.65;}62%{left:88%;top:120px;transform:rotate(-8deg);opacity:.35;}82%{left:44%;top:30px;transform:rotate(-20deg);opacity:.65;}}
-@keyframes hlxRune3{0%,100%{left:68%;top:30px;transform:rotate(0deg);opacity:.5;}8%,22%{left:calc(50% - 36px);top:calc(clamp(40px,6vw,96px) / 2 - 17px);transform:rotate(0deg);opacity:.85;}42%{left:48%;top:130px;transform:rotate(-24deg);opacity:.65;}62%{left:22%;top:50px;transform:rotate(12deg);opacity:.35;}82%{left:60%;top:170px;transform:rotate(16deg);opacity:.65;}}
-@keyframes hlxRune4{0%,100%{left:82%;top:150px;transform:rotate(0deg);opacity:.5;}8%,22%{left:calc(50% + 0px);top:calc(clamp(40px,6vw,96px) / 2 - 17px);transform:rotate(0deg);opacity:.85;}42%{left:62%;top:50px;transform:rotate(18deg);opacity:.65;}62%{left:74%;top:170px;transform:rotate(-14deg);opacity:.35;}82%{left:90%;top:40px;transform:rotate(-22deg);opacity:.65;}}
-@keyframes hlxRune5{0%,100%{left:24%;top:170px;transform:rotate(0deg);opacity:.5;}8%,22%{left:calc(50% + 36px);top:calc(clamp(40px,6vw,96px) / 2 - 17px);transform:rotate(0deg);opacity:.85;}42%{left:42%;top:45px;transform:rotate(20deg);opacity:.65;}62%{left:12%;top:60px;transform:rotate(-12deg);opacity:.35;}82%{left:34%;top:125px;transform:rotate(-22deg);opacity:.65;}}
-@keyframes hlxRune6{0%,100%{left:60%;top:60px;transform:rotate(0deg);opacity:.5;}8%,22%{left:calc(50% + 72px);top:calc(clamp(40px,6vw,96px) / 2 - 17px);transform:rotate(0deg);opacity:.85;}42%{left:80%;top:100px;transform:rotate(-16deg);opacity:.65;}62%{left:66%;top:180px;transform:rotate(20deg);opacity:.35;}82%{left:38%;top:100px;transform:rotate(10deg);opacity:.65;}}
+@keyframes hlxRune1{0%,100%{left:36%;top:40px;transform:rotate(0deg);opacity:.5;}25%{left:14%;top:140px;transform:rotate(-18deg);opacity:.65;}50%{left:30%;top:20px;transform:rotate(10deg);opacity:.35;}75%{left:58%;top:90px;transform:rotate(22deg);opacity:.65;}}
+@keyframes hlxRune2{0%,100%{left:52%;top:110px;transform:rotate(0deg);opacity:.5;}25%{left:72%;top:20px;transform:rotate(24deg);opacity:.65;}50%{left:88%;top:120px;transform:rotate(-8deg);opacity:.35;}75%{left:44%;top:30px;transform:rotate(-20deg);opacity:.65;}}
+@keyframes hlxRune3{0%,100%{left:68%;top:30px;transform:rotate(0deg);opacity:.5;}25%{left:48%;top:130px;transform:rotate(-24deg);opacity:.65;}50%{left:22%;top:50px;transform:rotate(12deg);opacity:.35;}75%{left:60%;top:170px;transform:rotate(16deg);opacity:.65;}}
+@keyframes hlxRune4{0%,100%{left:82%;top:150px;transform:rotate(0deg);opacity:.5;}25%{left:62%;top:50px;transform:rotate(18deg);opacity:.65;}50%{left:74%;top:170px;transform:rotate(-14deg);opacity:.35;}75%{left:90%;top:40px;transform:rotate(-22deg);opacity:.65;}}
+@keyframes hlxRune5{0%,100%{left:24%;top:170px;transform:rotate(0deg);opacity:.5;}25%{left:42%;top:45px;transform:rotate(20deg);opacity:.65;}50%{left:12%;top:60px;transform:rotate(-12deg);opacity:.35;}75%{left:34%;top:125px;transform:rotate(-22deg);opacity:.65;}}
+@keyframes hlxRune6{0%,100%{left:60%;top:60px;transform:rotate(0deg);opacity:.5;}25%{left:80%;top:100px;transform:rotate(-16deg);opacity:.65;}50%{left:66%;top:180px;transform:rotate(20deg);opacity:.35;}75%{left:38%;top:100px;transform:rotate(10deg);opacity:.65;}}
