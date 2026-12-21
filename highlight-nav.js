@@ -30,8 +30,6 @@
         {label:'v2.3.4 — The Imp Errand',href:'changelogs/edge-changelogs/234Edge-yAa5h3j5'},
         {label:'v2.4.0 — The Stopped Hour',href:'changelogs/edge-changelogs/240Edge-Vb4bFpIu'},
         {label:'v2.4.1 — The Siege of Sealed Tomes',href:'changelogs/edge-changelogs/241Edge-kimVrxWV'},
-        {label:'v2.5.0 — The Undertow',href:'changelogs/edge-changelogs/250Edge-3gS4wA5F'},
-        {label:'v2.5.1 — The Overgrowth',href:'changelogs/edge-changelogs/251Edge-Vy2MpX6e'},
         {label:'v2.5.2 — The Gilded Audit',href:'changelogs/edge-changelogs/252Edge-Zg4HvB6s'}
       ]},
       {label:'Firefox',tc:'t-firefox',items:[
