@@ -114,4 +114,14 @@
       });
     }).observe(document.body,{childList:true,subtree:true});
   }
+
+  /* six runes (N O C T I S) that drift around the top of the page (styled in highlight-home.css) */
+  var stage=document.querySelector('.stage');
+  if(stage&&!stage.querySelector('.hlx-runes')){
+    var runes=document.createElement('div');
+    runes.className='hlx-runes';
+    runes.setAttribute('aria-hidden','true');
+    runes.innerHTML='<i></i><i></i><i></i><i></i><i></i><i></i>';
+    stage.appendChild(runes);
+  }
 })();
