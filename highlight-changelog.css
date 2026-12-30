@@ -81,3 +81,8 @@ footer{margin-top:32px;padding-top:18px;}
 
 @media(max-width:600px){.feat{padding:18px;}.feat-head{flex-direction:column;align-items:flex-start;}}
 @media(max-width:600px){:is(.theme-chrome,.theme-edge,.theme-firefox) .inner>.chapter>.chapter-top::after{letter-spacing:.02em;white-space:nowrap;}}
+.stage:has(.navdrop[open]) .inner{z-index:3}
+.navmenu-wide{max-height:none}
+.navmenu .navsub{max-width:none!important}
+@media(min-width:1000px){.nav{position:relative}.navdrop:has(.navmenu-wide){position:static}.navmenu-wide{display:grid;grid-template-columns:repeat(3,max-content);gap:0;padding:8px 10px}.navmenu-wide .navgroup,.navmenu-wide .navgroup:not(:last-child){border-bottom:0;margin:0;padding:0}.navmenu-wide .navgroup-label{padding:6px 10px}.navmenu-wide a.navsub{padding:5px 10px 5px 27px;letter-spacing:0}}
+@media(max-width:999px){.navmenu-wide{max-height:420px;overflow-y:auto}}
