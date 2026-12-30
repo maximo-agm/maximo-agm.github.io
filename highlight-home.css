@@ -336,3 +336,17 @@ body.theme-legal .hlx-runes{display:none;}
 @keyframes hlxRune4{0%,100%{left:82%;top:150px;transform:rotate(0deg);opacity:.5;}25%{left:62%;top:50px;transform:rotate(18deg);opacity:.65;}50%{left:74%;top:170px;transform:rotate(-14deg);opacity:.35;}75%{left:90%;top:40px;transform:rotate(-22deg);opacity:.65;}}
 @keyframes hlxRune5{0%,100%{left:24%;top:170px;transform:rotate(0deg);opacity:.5;}25%{left:42%;top:45px;transform:rotate(20deg);opacity:.65;}50%{left:12%;top:60px;transform:rotate(-12deg);opacity:.35;}75%{left:34%;top:125px;transform:rotate(-22deg);opacity:.65;}}
 @keyframes hlxRune6{0%,100%{left:60%;top:60px;transform:rotate(0deg);opacity:.5;}25%{left:80%;top:100px;transform:rotate(-16deg);opacity:.65;}50%{left:66%;top:180px;transform:rotate(20deg);opacity:.35;}75%{left:38%;top:100px;transform:rotate(10deg);opacity:.65;}}
+
+/* Random page colour (highlight-colour.js, not on the changelog pages). The ring, runes and
+   emblem are violet pictures: keep their light and shade and take the colour from --tc. */
+:root[data-character] .stage::after{background:linear-gradient(var(--tc),var(--tc)),url("noctis-ring.png") center/contain no-repeat;background-blend-mode:color;
+  -webkit-mask:url("noctis-ring.png") center/contain no-repeat;mask:url("noctis-ring.png") center/contain no-repeat;filter:brightness(var(--ring,1));}
+:root[data-character] .chapter-num::before{background:linear-gradient(var(--tc),var(--tc)),url("noctis-emblem.png") center/contain no-repeat;background-blend-mode:color;
+  -webkit-mask:url("noctis-emblem.png") center/contain no-repeat;mask:url("noctis-emblem.png") center/contain no-repeat;filter:brightness(var(--ring,1));}
+:root[data-character] .hlx-runes i{background-image:linear-gradient(var(--tc),var(--tc)),url("noctis-runes.png");background-size:auto,144px 24px;background-repeat:repeat,no-repeat;background-blend-mode:color;
+  -webkit-mask-image:url("noctis-runes.png");mask-image:url("noctis-runes.png");-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:144px 24px;mask-size:144px 24px;filter:brightness(var(--ring,1));}
+:root[data-character] .hlx-runes i:nth-child(2){-webkit-mask-position:-24px 0;mask-position:-24px 0;}
+:root[data-character] .hlx-runes i:nth-child(3){-webkit-mask-position:-48px 0;mask-position:-48px 0;}
+:root[data-character] .hlx-runes i:nth-child(4){-webkit-mask-position:-72px 0;mask-position:-72px 0;}
+:root[data-character] .hlx-runes i:nth-child(5){-webkit-mask-position:-96px 0;mask-position:-96px 0;}
+:root[data-character] .hlx-runes i:nth-child(6){-webkit-mask-position:-120px 0;mask-position:-120px 0;}

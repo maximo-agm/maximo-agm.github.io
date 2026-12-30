@@ -1,5 +1,4 @@
-body.theme-faq,body.theme-regex,body.theme-start,body.theme-tour{--tc:#B98CFF;--tc2:#E2C6FF;--tcd:#8E5CFF;}
-body.theme-presets{--tc:#B98CFF;--tc2:#E2C6FF;--tcd:color-mix(in oklch,var(--tc),#000 22%);}
+body.theme-presets{--tcd:color-mix(in oklch,var(--tc),#000 22%);}
 
 .rail{display:flex;flex-wrap:wrap;margin-top:clamp(28px,3.5vw,40px);background:var(--panel);border-radius:3px;border:1px solid color-mix(in srgb,var(--tc) 16%,transparent);box-shadow:0 0 18px -12px color-mix(in srgb,var(--tc) 30%,transparent),inset 0 1px 0 color-mix(in srgb,var(--tc) 7%,transparent);}
 .rail-step{position:relative;flex:1 1 0;min-width:0;display:flex;align-items:baseline;gap:10px;padding:14px 16px;min-height:48px;border-right:1px solid color-mix(in srgb,var(--tc) 12%,transparent);
