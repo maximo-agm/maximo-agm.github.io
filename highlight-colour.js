@@ -2,7 +2,7 @@
    Load it in <head>, without defer or async, so the colour is there before anything is drawn.
    It saves nothing in the visitor's browser. The changelog pages do not load it: they keep
    their browser's colour. To change a colour, edit COLOURS:
-   character on the About page, deep, main, light, brightness of the ring and the runes. */
+   name, deep, main, light, brightness of the ring and the runes. */
 (function(){
   var COLOURS=[
     ['azazel','#FF2E2E','#FF6B62','#FFC2BA',1.15],   /* red */
