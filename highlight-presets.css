@@ -23,7 +23,7 @@ body.pg-themed .mark-text{color:var(--tc-on);animation:none;}
 
 /* Group name on the left, its presets in even columns on the right. */
 .pg-group{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;padding:22px 0;border-bottom:1px solid var(--line-soft);}
-.pg-group h2{margin:0;padding-top:10px;font-family:var(--orb);font-size:15px;font-weight:700;line-height:1.35;color:var(--ink);}
+.pg-group h2{margin:0;padding-top:10px;font-family:var(--orb);font-size:18px;font-weight:700;line-height:1.35;color:var(--ink);}
 .pg-group h2 span{display:block;margin-top:4px;font-family:var(--mono);font-size:12px;font-weight:400;color:var(--dim);}
 .pg-group ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:2px 16px;margin:0;padding:0;list-style:none;align-content:start;}
 .pg-row{display:flex;align-items:center;gap:4px;border:1px solid transparent;border-radius:6px;}

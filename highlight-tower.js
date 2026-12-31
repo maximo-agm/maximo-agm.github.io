@@ -41,7 +41,7 @@ var cz=Math.cos(a)*r;g.computeBoundingBox();for(var i=0;i<p.count;i++){var t=uv.
 var m=new T.Mesh(g,mats);m.material.side=T.DoubleSide;m.position.z=z;m.castShadow=m.receiveShadow=true;return m}
 function label(name,w,h,ink){var c=cv(1536,Math.round(1536*h/w)),g=c.getContext('2d'),H=c.height;g.fillStyle='#000';g.fillRect(0,0,1536,H);g.fillStyle=g.strokeStyle=ink;
 [70,1466].forEach(function(x){g.fillRect(x-14,0,8,H);g.fillRect(x+6,0,8,H)});[130,1406].forEach(function(x){g.beginPath();g.moveTo(x,H*.28);g.lineTo(x+20,H/2);g.lineTo(x,H*.72);g.lineTo(x-20,H/2);g.fill()});
-var s=H*.44;g.textAlign='center';g.textBaseline='middle';do{g.font='900 '+s+'px Orbitron';s-=2}while(g.measureText(name.toUpperCase()).width>1160);g.fillText(name.toUpperCase(),768,H*.53);return c}
+var s=H*.44;g.textAlign='center';g.textBaseline='middle';do{g.font='900 '+s+'px "Hidden Level",Orbitron';s-=2}while(g.measureText(name.toUpperCase()).width>1160);g.fillText(name.toUpperCase(),768,H*.53);return c}
 function book(name,ink,skin,w,h,d){var g=new T.Group(),m=leather(skin),t=.055,zf=d/2;
 var low=slab(w,t,d,m);low.position.y=t/2;var top=new T.Group(),lid=slab(w,t,d,m);lid.position.set(0,0,-d/2);top.position.set(0,h-t/2,zf);top.add(lid);
 var pg=new T.Mesh(new T.BoxGeometry(w-.13,h-2*t,d-.09),pages);pg.position.set(0,h/2,-.02);pg.castShadow=pg.receiveShadow=true;
@@ -63,7 +63,7 @@ var dot=soft(0,64,64,function(g){var r=g.createRadialGradient(32,32,1,32,32,32);
 var pts=function(n,s){var g=new T.BufferGeometry(),a=new Float32Array(n*3),r=[];for(var i=0;i<n;i++)r.push([rnd(),rnd(),rnd(),rnd()]);g.setAttribute('position',new T.BufferAttribute(a,3));var m=new T.Points(g,new T.PointsMaterial({map:dot,size:s,transparent:true,blending:T.AdditiveBlending,toneMapped:false,depthWrite:false,opacity:0}));m.frustumCulled=false;m.r=r;scene.add(m);return m};
 dust=pts(110,.1);mote=pts(26,.085);lamp.position.set(0,Y+1,-1.5);floorLamp.position.set(0,.35,1.9);scene.add(lamp,floorLamp)}
 function title(p){var u=last.userData;p=Math.round(p*60)/60;if(u.p===p)return;u.p=p;var c=u.c,g=c.getContext('2d'),H=c.height,x=60+1416*p;g.fillStyle='#1b0d3c';g.fillRect(0,0,1536,H);
-if(p>0){var l=g.createLinearGradient(60,0,1476,0);l.addColorStop(0,'#8E5CFF');l.addColorStop(.6,'#B98CFF');l.addColorStop(1,'#E2C6FF');g.fillStyle=l;g.fillRect(60,H*.17,x-60,H*.66);g.save();g.beginPath();g.rect(60,0,x-60,H);g.clip();g.fillStyle='#0b0713';var s=H*.46,n=OPEN?'THE VIOLET VIGIL':'COMING SOON';g.textAlign='center';g.textBaseline='middle';do{g.font='900 '+s+'px Orbitron';s-=2}while(g.measureText(n).width>1300);g.fillText(n,768,H*.53);g.restore()}u.tx.needsUpdate=true}
+if(p>0){var l=g.createLinearGradient(60,0,1476,0);l.addColorStop(0,'#8E5CFF');l.addColorStop(.6,'#B98CFF');l.addColorStop(1,'#E2C6FF');g.fillStyle=l;g.fillRect(60,H*.17,x-60,H*.66);g.save();g.beginPath();g.rect(60,0,x-60,H);g.clip();g.fillStyle='#0b0713';var s=H*.46,n=OPEN?'THE VIOLET VIGIL':'COMING SOON';g.textAlign='center';g.textBaseline='middle';do{g.font='900 '+s+'px "Hidden Level",Orbitron';s-=2}while(g.measureText(n).width>1300);g.fillText(n,768,H*.53);g.restore()}u.tx.needsUpdate=true}
 var cl=function(x){return x<0?0:x>1?1:x},out=function(x){return 1-Math.pow(1-cl(x),4)},io=function(x){x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
 var END=4.6,now=0,prev=0,live=false,seen=true,raf=0,links=[],settled=false,hold=false;
 function rise(x){x=cl(x);return x<.25?4.5714*x*x:.2857+.7143*(1-Math.pow(1-(x-.25)/.75,2.4))}
@@ -87,7 +87,7 @@ function size(){var wide=innerWidth>1080;if(wide){if(box.parentNode!==stage)stag
 var w=box.clientWidth,H=box.clientHeight,u=Math.min(102,w/(wide?4.3:3.45),wide?(H-(OPEN?0:216))/(OPEN?7.95:6.65):H/(OPEN?8.65:8.05)),vis=H/u;R.setPixelRatio(Math.min(3,Math.max(2,devicePixelRatio*1.5)));R.setSize(w,H,false);cam.aspect=w/H;var d=vis/2/Math.tan(12*Math.PI/180),cy=vis/2-(wide?.52:.8),el=.17;cam.position.set(0,cy+Math.sin(el)*d,Math.cos(el)*d);cam.lookAt(0,cy,0);cam.updateProjectionMatrix();cam.updateMatrixWorld();
 if(wide)document.body.style.setProperty('--ring-top',box.offsetTop+4+'px');
 if(settled||STILL)place();if(!live)kick()}
-Promise.all([document.fonts.load('900 60px Orbitron'),document.fonts.load('900 60px Orbitron','COMING SOON')]).then(function(){
+Promise.all([document.fonts.load('900 60px "Hidden Level",Orbitron'),document.fonts.load('900 60px "Hidden Level",Orbitron','COMING SOON')]).then(function(){
 build();BOOKS.concat([[OPEN?'The Violet Vigil':'The next chapter, coming soon','3.0.0']]).forEach(function(b,i){var a=document.createElement('a');a.href=i<N?href(b):NEXT;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label',b[0]+', version '+b[1]);var s=function(v){return function(){(i<N?list[i]:last).userData.want=v;if(STILL)draw(END+2,1)}};a.onmouseenter=a.onfocus=s(1);a.onmouseleave=a.onblur=s(0);links.push(a)});links.slice().reverse().forEach(function(a){box.append(a)});
 size();addEventListener('resize',size);new ResizeObserver(size).observe(inst);new IntersectionObserver(function(e){seen=e[0].isIntersecting;kick()}).observe(box);document.addEventListener('visibilitychange',kick);
 window.vigil={play:function(){hold=false;now=0;settled=false;live=false;kick()},seek:function(t){hold=t;live=false;settled=true;list.forEach(function(b){b.userData.out=b.userData.want});draw(t,1);place()},end:END,fps:function(){return now}};kick()});

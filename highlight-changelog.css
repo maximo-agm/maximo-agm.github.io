@@ -20,7 +20,7 @@ body[class*="theme-"] .mark-fill{background:linear-gradient(90deg,var(--tcd),var
 .chapter-num-group{display:flex;align-items:baseline;gap:8px;}
 .chapter-num-plus{font-family:var(--orb);font-weight:900;font-size:28px;color:var(--dim);}
 .chapter-meta{padding-top:10px;}
-.chapter-name{font-family:var(--orb);font-weight:700;font-size:clamp(18px,2.1vw,25px);line-height:1.3;}
+.chapter-name{font-family:var(--orb);font-weight:700;font-size:clamp(19px,2.3vw,28px);line-height:1.3;}
 .chapter-ver{font-family:var(--mono);font-size:12px;color:var(--dim);margin-top:8px;letter-spacing:.04em;}
 .chapter-line{font-size:clamp(15px,1.6vw,18px);color:var(--body);margin:0 0 16px;font-weight:500;max-width:none;}
 .chapter-lede{font-size:14px;color:var(--mute);line-height:1.75;margin:0 0 8px;max-width:none;}
